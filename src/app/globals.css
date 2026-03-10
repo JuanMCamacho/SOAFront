@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
+/* ──────────────────────────────────────────────────────────────
+   Hexalogy Palette — inspired by Nujabes' Hexalogy album cover
+   Deep navy · Warm amber-gold · Muted sage · Atmospheric cream
+   ────────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Backgrounds */
+  --hex-bg:           #09091a;
+  --hex-surface:      #0d0f1e;
+  --hex-card:         #131726;
+  --hex-card-hover:   #181d30;
+
+  /* Borders */
+  --hex-border:       #1e2438;
+  --hex-border-active:#303858;
+
+  /* Text */
+  --hex-cream:        #e2d8c0;
+  --hex-cream-dim:    #a09585;
+  --hex-muted:        #5a6880;
+
+  /* Accents */
+  --hex-gold:         #c48830;
+  --hex-gold-bright:  #e0a040;
+  --hex-gold-glow:    rgba(196, 136, 48, 0.18);
+  --hex-gold-subtle:  rgba(196, 136, 48, 0.07);
+  --hex-sage:         #5c8848;
+  --hex-sage-bright:  #76a85e;
+  --hex-indigo:       #3a4e7a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background-color: var(--hex-bg);
+  color: var(--hex-cream);
+  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  min-height: 100vh;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Scrollbar ── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--hex-surface); }
+::-webkit-scrollbar-thumb { background: var(--hex-border-active); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--hex-muted); }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 var(--hex-gold-glow); }
+  50%       { box-shadow: 0 0 0 6px transparent; }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.35s ease forwards;
+}
+.gold-text {
+  background: linear-gradient(90deg, var(--hex-gold) 0%, var(--hex-gold-bright) 50%, var(--hex-gold) 100%);
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Input focus ── */
+.hex-input:focus {
+  outline: none;
+  border-color: var(--hex-gold) !important;
+  box-shadow: 0 0 0 3px var(--hex-gold-glow);
+}
+
